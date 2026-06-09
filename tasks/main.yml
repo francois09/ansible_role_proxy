@@ -20,6 +20,17 @@
   notify:
     - Reload haproxy
 
+- name: Allow non local IP binding
+  template:
+    src: haproxy.conf
+    dest: "/etc/sysctl.d/02-haproxy.conf"
+    owner: root
+    group: root
+    mode: 0644
+  when:
+    - proxy__install
+    - proxy__configure
+
 # Should install a UDP proxy, using:
   # socat -T15 udp-listen:24681,fork,reuseaddr udp:'123.456.789.111:24681
 ...
